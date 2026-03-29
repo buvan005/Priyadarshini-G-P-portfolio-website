@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyadarshini G P — Manager HR</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            onyx:          '#121212',
+            parchment:     '#F4F1EA',
+            salmon:        '#E8A4A0',
+            'salmon-light':'#F0C4C1',
+            'salmon-dark': '#C07E7A',
+            'salmon-dim':  'rgba(232,164,160,0.18)',
+            ink:           '#1A1A1A',
+            'ink-mid':     'rgba(0,0,0,0.55)',
+            'ink-muted':   'rgba(0,0,0,0.38)',
+            hairline:      'rgba(0,0,0,0.12)',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans:  ['Inter', 'system-ui', 'sans-serif'],
+          },
+          keyframes: {
+            slideUp:    { '0%': { opacity:'0', transform:'translateY(28px)' },  '100%': { opacity:'1', transform:'translateY(0)' } },
+            slideLeft:  { '0%': { opacity:'0', transform:'translateX(-24px)' }, '100%': { opacity:'1', transform:'translateX(0)' } },
+            expandRule: { '0%': { width:'0', opacity:'0' },                     '100%': { width:'52px', opacity:'1' } },
+            fadeIn:     { '0%': { opacity:'0' },                                '100%': { opacity:'1' } },
+            blink:      { '0%,100%': { opacity:'1' },                           '50%': { opacity:'0' } },
+            loaderUp:   { '0%': { transform:'translateY(110%)' },               '100%': { transform:'translateY(0)' } },
+            loaderBar:  { '0%': { width:'0' },                                  '100%': { width:'72px' } },
+            pulse:      { '0%,100%': { boxShadow:'0 0 0 3px rgba(91,202,139,0.2)' }, '50%': { boxShadow:'0 0 0 7px rgba(91,202,139,0.08)' } },
+            marquee:    { '0%': { transform:'translateX(0)' },                  '100%': { transform:'translateX(-50%)' } },
+            barGlow:    { '0%,100%': { boxShadow:'0 0 6px rgba(232,164,160,0.3)' }, '50%': { boxShadow:'0 0 14px rgba(232,164,160,0.7)' } },
+          },
+          animation: {
+            slideUp:    'slideUp .75s cubic-bezier(.22,.68,0,1) forwards',
+            slideLeft:  'slideLeft .75s cubic-bezier(.22,.68,0,1) forwards',
+            expandRule: 'expandRule .7s cubic-bezier(.4,0,.2,1) forwards',
+            fadeIn:     'fadeIn .6s ease forwards',
+            blink:      'blink 1s step-end infinite',
+            loaderUp:   'loaderUp .8s cubic-bezier(.22,.68,0,1) .1s forwards',
+            loaderBar:  'loaderBar .9s cubic-bezier(.4,0,.2,1) .35s forwards',
+            pulse:      'pulse 2s ease-in-out infinite',
+            marquee:    'marquee 22s linear infinite',
+            barGlow:    'barGlow 2.5s ease-in-out infinite',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ────────────────────────────────────────────
+       BASE
+    ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { cursor: none; -webkit-font-smoothing: antialiased; }
+
+    /* ────────────────────────────────────────────
+       DARK MODE [ENHANCEMENT #2]
+       Background, text, borders, cards all adapt.
+       Salmon stays as accent (slightly dimmed).
+    ──────────────────────────────────────────── */
+    html.dark { color-scheme: dark; }
+    html.dark body { background-color: #121212; color: #F8FAFC; }
+
+    html.dark .bg-parchment  { background-color: #121212 !important; }
+    html.dark .bg-white      { background-color: #1E1E1E !important; }
+    html.dark section.bg-salmon { background-color: #1a1010 !important; }
+    html.dark .bg-onyx       { background-color: #0A0A0A !important; }
+
+    html.dark .text-black    { color: #F8FAFC !important; }
+    html.dark h1, html.dark h2 { color: #F8FAFC !important; }
+    html.dark .text-black\/60 { color: rgba(248,250,252,0.72) !important; }
+    html.dark .text-black\/55 { color: rgba(248,250,252,0.65) !important; }
+    html.dark .text-black\/50 { color: rgba(248,250,252,0.60) !important; }
+    html.dark .text-black\/45 { color: rgba(248,250,252,0.55) !important; }
+    html.dark .text-black\/40 { color: rgba(248,250,252,0.50) !important; }
+    html.dark .text-black\/38 { color: rgba(248,250,252,0.45) !important; }
+    html.dark .text-black\/25 { color: rgba(248,250,252,0.30) !important; }
+
+    html.dark .border-black\/10 { border-color: rgba(255,255,255,0.08) !important; }
+    html.dark .border-black\/12 { border-color: rgba(255,255,255,0.09) !important; }
+    html.dark .border-black\/15 { border-color: rgba(255,255,255,0.10) !important; }
+    html.dark .border-black\/20 { border-color: rgba(255,255,255,0.13) !important; }
+    html.dark .border-black\/30 { border-color: rgba(255,255,255,0.20) !important; }
+    html.dark .border-black\/35 { border-color: rgba(255,255,255,0.22) !important; }
+    html.dark .border-black     { border-color: rgba(255,255,255,0.45) !important; }
+
+    html.dark .bg-black\/\[0\.025\] { background-color: rgba(255,255,255,0.03) !important; }
+    html.dark .bg-black\/12  { background-color: rgba(255,255,255,0.08) !important; }
+    html.dark .sb-fill       { background: #E8A4A0 !important; }
+    html.dark .sec-rule      { background: rgba(255,255,255,0.07); }
+    html.dark ::-webkit-scrollbar-track { background: #121212; }
+
+    html.dark .tag {
+      border-color: rgba(255,255,255,0.38) !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .tag:hover {
+      background-color: rgba(255,255,255,0.10) !important;
+      color: #F8FAFC !important;
+    }
+
+    /* Smooth theme transitions */
+    html, body, section, div, span, p, h1, h2, a, button, nav, footer {
+      transition: background-color 0.35s ease, border-color 0.3s ease, color 0.3s ease !important;
+    }
+
+    /* ────────────────────────────────────────────
+       DARK MODE TOGGLE [ENHANCEMENT #2]
+    ──────────────────────────────────────────── */
+    #dm-toggle {
+      position: fixed; top: 50%; right: 16px; transform: translateY(-50%);
+      z-index: 800;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.07);
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 50%;
+      cursor: none;
+      backdrop-filter: blur(8px);
+      transition: background .25s, border-color .25s, transform .2s ease !important;
+    }
+    #dm-toggle:hover { transform: translateY(-50%) scale(1.12); background: rgba(0,0,0,0.12); }
+    html.dark #dm-toggle { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); }
+    html.dark #dm-toggle:hover { background: rgba(255,255,255,0.14); }
+
+    #dm-toggle .icon-sun  { display: none; }
+    #dm-toggle .icon-moon { display: block; }
+    html.dark #dm-toggle .icon-sun  { display: block; }
+    html.dark #dm-toggle .icon-moon { display: none; }
+
+    /* ────────────────────────────────────────────
+       GRAIN — reduced intensity for perf [ENHANCEMENT #9]
+    ──────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 900; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
+      will-change: transform;
+    }
+
+    /* ────────────────────────────────────────────
+       SCROLLBAR
+    ──────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 2px; }
+    ::-webkit-scrollbar-track { background: #F4F1EA; }
+    ::-webkit-scrollbar-thumb { background: #E8A4A0; }
+
+    /* ────────────────────────────────────────────
+       CURSOR [ENHANCEMENT #3]
+       Magnetic snap, label states, dark adapt
+    ──────────────────────────────────────────── */
+    #cursor {
+      width: 8px; height: 8px; background: #1A1A1A; border-radius: 50%;
+      position: fixed; pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      will-change: left, top;
+      transition: width .18s cubic-bezier(.4,0,.2,1), height .18s cubic-bezier(.4,0,.2,1), background .2s;
+    }
+    #cursor-ring {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(0,0,0,0.25); border-radius: 50%;
+      position: fixed; pointer-events: none; z-index: 9997;
+      transform: translate(-50%,-50%);
+      will-change: left, top;
+      transition: width .22s cubic-bezier(.4,0,.2,1), height .22s, border-color .22s;
+    }
+    #cursor-label {
+      position: fixed; z-index: 9999; pointer-events: none;
+      font-family: 'Inter', sans-serif; font-size: .52rem; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase; color: #1A1A1A;
+      transform: translate(-50%,-50%); opacity: 0; transition: opacity .18s;
+      white-space: nowrap;
+    }
+    body.cur-hover  #cursor { width: 14px; height: 14px; background: #E8A4A0; }
+    body.cur-hover  #cursor-ring { width: 52px; height: 52px; border-color: rgba(232,164,160,0.5); }
+    body.cur-label  #cursor { opacity: 0; }
+    body.cur-label  #cursor-ring { width: 62px; height: 62px; border-color: rgba(232,164,160,0.55); }
+    body.cur-label  #cursor-label { opacity: 1; }
+    body.on-dark    #cursor { background: #F4F1EA; }
+    body.on-dark    #cursor-ring { border-color: rgba(244,241,234,0.3); }
+    body.on-dark    #cursor-label { color: #F4F1EA; }
+    html.dark       #cursor { background: #F4F1EA; }
+    html.dark       #cursor-ring { border-color: rgba(244,241,234,0.25); }
+    html.dark       #cursor-label { color: #F4F1EA; }
+
+    /* ────────────────────────────────────────────
+       REVEAL
+    ──────────────────────────────────────────── */
+    .reveal   { opacity:0; transform:translateY(28px);  transition:opacity .7s cubic-bezier(.22,.68,0,1),transform .7s cubic-bezier(.22,.68,0,1); will-change:opacity,transform; }
+    .reveal-l { opacity:0; transform:translateX(-24px); transition:opacity .7s cubic-bezier(.22,.68,0,1),transform .7s cubic-bezier(.22,.68,0,1); will-change:opacity,transform; }
+    .reveal.in, .reveal-l.in { opacity:1; transform:none; }
+
+    /* ────────────────────────────────────────────
+       SKILL BARS [ENHANCEMENT #5]
+       Animated percentage + glow + tooltip
+    ──────────────────────────────────────────── */
+    .sb-fill { width:0; transition:width 1.3s cubic-bezier(.4,0,.2,1) .1s; will-change:width; }
+    .sb.in .sb-fill { width:var(--lv); }
+    .sb.in .sb-fill { animation: barGlow 2.5s ease-in-out infinite; animation-delay:1.4s; }
+    .sb-pct { font-family:'Cormorant Garamond',serif; font-size:.85rem; color:rgba(0,0,0,0.38); }
+    html.dark .sb-pct { color:rgba(248,250,252,0.45); }
+
+    .sb-tooltip {
+      position:absolute; right:0; top:-26px;
+      font-size:.55rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+      background:#1A1A1A; color:#F4F1EA; padding:3px 8px;
+      opacity:0; pointer-events:none;
+      transform:translateY(4px); transition:opacity .2s,transform .2s; white-space:nowrap;
+    }
+    html.dark .sb-tooltip { background:#F4F1EA; color:#1A1A1A; }
+    .sb:hover .sb-tooltip { opacity:1; transform:translateY(0); }
+
+    /* ────────────────────────────────────────────
+       TIMELINE [ENHANCEMENT #4]
+       Progressive fill + current role highlight
+    ──────────────────────────────────────────── */
+    .tl-node { transition:background .3s,border-color .3s,transform .3s,box-shadow .3s; }
+    .tl-item.in .tl-node { background:#E8A4A0; border-color:#E8A4A0; }
+
+    .tl-line-fill {
+      position:absolute; left:0; top:0; width:1px; background:#E8A4A0;
+      height:0; transition:height 2.2s cubic-bezier(.4,0,.2,1);
+    }
+    .tl-wrapper.in .tl-line-fill { height:100%; }
+
+    .tl-current .tl-node {
+      background:#E8A4A0 !important; border-color:#E8A4A0 !important;
+      box-shadow:0 0 0 4px rgba(232,164,160,0.28) !important;
+    }
+    .tl-role-badge {
+      display:inline-flex; align-items:center; gap:4px;
+      font-size:.52rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+      color:#7a4040; background:rgba(232,164,160,0.22); border:1px solid rgba(232,164,160,0.45);
+      padding:2px 7px;
+    }
+    html.dark .tl-role-badge { color:#E8A4A0; }
+
+    .tl-card { transition:box-shadow .3s cubic-bezier(.22,.68,0,1), transform .3s cubic-bezier(.22,.68,0,1); }
+    .tl-item:hover .tl-card { box-shadow:0 8px 24px rgba(0,0,0,0.08); transform:translateX(3px); }
+    html.dark .tl-item:hover .tl-card { box-shadow:0 8px 24px rgba(0,0,0,0.45); }
+
+    /* ────────────────────────────────────────────
+       LOADER
+    ──────────────────────────────────────────── */
+    #loader { transition:opacity .55s ease,visibility .55s ease; }
+    #loader.done { opacity:0; visibility:hidden; }
+
+    /* ────────────────────────────────────────────
+       MARQUEE [ENHANCEMENT #6]
+       Fade edges + hover per-item highlight
+    ──────────────────────────────────────────── */
+    .marquee-track { position:relative; }
+    .marquee-track::before,
+    .marquee-track::after {
+      content:''; position:absolute; top:0; bottom:0; width:80px; z-index:2; pointer-events:none;
+    }
+    .marquee-track::before { left:0;  background:linear-gradient(to right,#E8A4A0,transparent); }
+    .marquee-track::after  { right:0; background:linear-gradient(to left, #E8A4A0,transparent); }
+    html.dark .marquee-track::before { background:linear-gradient(to right,#1a1010,transparent); }
+    html.dark .marquee-track::after  { background:linear-gradient(to left, #1a1010,transparent); }
+    .marquee-track:hover .marquee-inner { animation-play-state:paused; }
+    .marquee-item { transition:color .2s,opacity .2s; }
+    .marquee-inner:hover .marquee-item { opacity:.4; }
+    .marquee-inner:hover .marquee-item:hover { opacity:1; color:#7a4040 !important; }
+    html.dark .marquee-inner:hover .marquee-item:hover { color:#E8A4A0 !important; }
+
+    /* ────────────────────────────────────────────
+       HERO WATERMARK PARALLAX [ENHANCEMENT #1]
+    ──────────────────────────────────────────── */
+    .hero-wm {
+      font-family:'Cormorant Garamond',serif;
+      font-size:22vw; font-weight:700; line-height:1;
+      color:rgba(232,164,160,0.10);
+      pointer-events:none; user-select:none; letter-spacing:-0.06em;
+      will-change:transform;
+    }
+    html.dark .hero-wm { color:rgba(232,164,160,0.06); }
+
+    /* Salmon panel gradient overlay [ENHANCEMENT #1] */
+    .hero-salmon-panel::after {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(150deg,rgba(240,196,193,0.28) 0%,rgba(192,126,122,0.18) 100%);
+    }
+
+    /* ────────────────────────────────────────────
+       MICRO-INTERACTIONS [ENHANCEMENT #7]
+    ──────────────────────────────────────────── */
+    a[href]:active, button:active { transform:scale(.97) !important; }
+
+    .card-lift {
+      transition:transform .25s cubic-bezier(.22,.68,0,1),box-shadow .25s !important;
+    }
+    .card-lift:hover {
+      transform:translateY(-4px) !important;
+      box-shadow:0 12px 32px rgba(0,0,0,0.09) !important;
+    }
+    html.dark .card-lift:hover { box-shadow:0 12px 32px rgba(0,0,0,0.5) !important; }
+
+    /* ────────────────────────────────────────────
+       SECTION HAIRLINE
+    ──────────────────────────────────────────── */
+    .sec-rule { height:1px; background:rgba(0,0,0,0.1); }
+
+    /* ────────────────────────────────────────────
+       WOW FEATURE — HR Impact Metrics [ENHANCEMENT #12]
+    ──────────────────────────────────────────── */
+    .impact-card {
+      position:relative; overflow:hidden;
+      transition:transform .25s cubic-bezier(.22,.68,0,1),box-shadow .25s;
+    }
+    .impact-card::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(135deg,rgba(232,164,160,0.06) 0%,transparent 55%);
+    }
+    .impact-card:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,0.08); }
+    html.dark .impact-card:hover { box-shadow:0 10px 28px rgba(0,0,0,0.5); }
+
+    .impact-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.6rem; font-weight:300; line-height:1; color:#1A1A1A;
+    }
+    html.dark .impact-num { color:#F8FAFC; }
+    .impact-bar { height:2px; background:rgba(232,164,160,0.2); overflow:hidden; margin-top:10px; }
+    .impact-bar-fill { height:100%; background:#E8A4A0; width:0; transition:width 1.4s cubic-bezier(.4,0,.2,1) .25s; }
+    .impact-section.in .impact-bar-fill { width:var(--w,100%); }
+
+    /* ────────────────────────────────────────────
+       CONTACT CTA BUTTONS [ENHANCEMENT #11]
+    ──────────────────────────────────────────── */
+    .contact-cta-btn {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 20px; min-height:44px;
+      font-size:.65rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+      text-decoration:none; border:1px solid; transition:all .2s;
+    }
+
+    /* ────────────────────────────────────────────
+       MOBILE [ENHANCEMENT #8]
+    ──────────────────────────────────────────── */
+    @media (max-width:768px) {
+      .hero-wm { font-size:38vw; }
+      #dm-toggle { right:10px; width:32px; height:32px; }
+    }
+
+    /* ────────────────────────────────────────────
+       REDUCED MOTION
+    ──────────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-parchment text-ink overflow-x-hidden">
+
+<!-- ══ LOADER ══ -->
+<div id="loader" class="fixed inset-0 z-[9999] bg-onyx flex items-center justify-center">
+  <div class="text-center">
+    <div class="overflow-hidden">
+      <div class="font-serif text-4xl font-light text-parchment tracking-wide opacity-0 animate-loaderUp">
+        Priya<em class="italic text-salmon">darshini</em>
+      </div>
+    </div>
+    <div class="h-px bg-salmon mx-auto mt-4 opacity-0 animate-loaderBar" style="width:0"></div>
+  </div>
+</div>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<div id="cursor-label"></div>
+
+<!-- ══ DARK MODE TOGGLE [ENHANCEMENT #2] ══ -->
+<button id="dm-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+  <svg class="icon-moon w-4 h-4 fill-none stroke-[1.8]" style="stroke:#1A1A1A" viewBox="0 0 24 24">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+  <svg class="icon-sun w-4 h-4 fill-none stroke-[1.8]" style="stroke:#F4F1EA" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+</button>
+
+<!-- ══ NAV ══ -->
+<nav id="main-nav" class="fixed top-0 left-0 right-0 z-[700] bg-onyx border-b border-white/[0.06] transition-all duration-300">
+  <div class="flex items-center justify-between px-8 md:px-14 py-5" id="nav-inner">
+    <a href="#hero" class="font-serif text-base font-semibold tracking-[.14em] text-parchment uppercase no-underline">
+      GP<span class="text-salmon">.</span>Priyadarshini
+    </a>
+    <ul class="hidden md:flex gap-10 list-none">
+      <li><a href="#about"      class="nav-link text-[.64rem] font-medium tracking-[.2em] uppercase text-white/40 no-underline hover:text-parchment transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:h-px after:w-0 after:bg-salmon hover:after:w-full after:transition-all after:duration-250">About</a></li>
+      <li><a href="#experience" class="nav-link text-[.64rem] font-medium tracking-[.2em] uppercase text-white/40 no-underline hover:text-parchment transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:h-px after:w-0 after:bg-salmon hover:after:w-full after:transition-all after:duration-250">Experience</a></li>
+      <li><a href="#skills"     class="nav-link text-[.64rem] font-medium tracking-[.2em] uppercase text-white/40 no-underline hover:text-parchment transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:h-px after:w-0 after:bg-salmon hover:after:w-full after:transition-all after:duration-250">Skills</a></li>
+      <li><a href="#education"  class="nav-link text-[.64rem] font-medium tracking-[.2em] uppercase text-white/40 no-underline hover:text-parchment transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:h-px after:w-0 after:bg-salmon hover:after:w-full after:transition-all after:duration-250">Education</a></li>
+      <li><a href="#contact"    class="nav-link text-[.64rem] font-medium tracking-[.2em] uppercase text-white/40 no-underline hover:text-parchment transition-colors duration-200 relative after:absolute after:bottom-[-4px] after:left-0 after:h-px after:w-0 after:bg-salmon hover:after:w-full after:transition-all after:duration-250">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══ HERO [ENHANCEMENT #1 — parallax watermark, stat count-up, panel gradient] ══ -->
+<section id="hero" class="min-h-screen bg-parchment grid grid-cols-1 lg:grid-cols-[1fr_380px] xl:grid-cols-[1fr_440px] relative overflow-hidden" style="padding:0">
+
+  <!-- Left panel -->
+  <div class="flex flex-col justify-center px-8 md:px-14 pt-36 pb-16 relative z-10 border-r border-black/10">
+
+    <!-- Parallax watermark -->
+    <div id="hero-watermark" class="hero-wm absolute bottom-0 left-0 select-none pointer-events-none leading-none">HR</div>
+
+    <div class="flex items-center gap-3 mb-8 opacity-0 animate-slideUp" style="animation-delay:.35s">
+      <span class="block w-6 h-px bg-salmon flex-shrink-0"></span>
+      <span class="text-[.6rem] font-semibold tracking-[.24em] uppercase text-salmon">Manager · Human Resources · Bangalore</span>
+    </div>
+
+    <h1 class="font-serif font-light leading-none text-black mb-0 opacity-0 animate-slideUp" style="font-size:clamp(3rem,7vw,6rem);animation-delay:.5s">
+      Priya<em class="italic text-salmon">darshini</em>
+    </h1>
+
+    <div class="h-px bg-black mt-6 mb-6 opacity-0 animate-expandRule" style="animation-delay:.7s;width:0"></div>
+
+    <div class="text-[.96rem] font-light leading-relaxed text-black/55 mb-10 min-h-[1.6rem] opacity-0 animate-slideUp" style="animation-delay:.85s">
+      <span id="typed" class="text-ink font-medium"></span><span class="inline-block w-px h-[.85em] bg-salmon align-middle ml-0.5 animate-blink"></span>
+    </div>
+
+    <!-- Stats with count-up -->
+    <div class="flex items-center gap-8 mb-10 opacity-0 animate-slideUp" style="animation-delay:1.05s">
+      <div>
+        <div class="font-serif font-light text-4xl text-black leading-none">
+          <span class="hero-count" data-target="17" data-suffix="+">17</span><sup class="text-salmon text-[.48em] align-super">+</sup>
+        </div>
+        <div class="text-[.6rem] font-semibold tracking-[.14em] uppercase text-black/38 mt-1">Years Exp.</div>
+      </div>
+      <div class="w-px self-stretch bg-black/10"></div>
+      <div>
+        <div class="font-serif font-light text-4xl text-black leading-none">
+          <span class="hero-count" data-target="6" data-suffix="">6</span>
+        </div>
+        <div class="text-[.6rem] font-semibold tracking-[.14em] uppercase text-black/38 mt-1">Organizations</div>
+      </div>
+      <div class="w-px self-stretch bg-black/10"></div>
+      <div>
+        <div class="font-serif font-light text-4xl text-black leading-none">360°</div>
+        <div class="text-[.6rem] font-semibold tracking-[.14em] uppercase text-black/38 mt-1">HR Expertise</div>
+      </div>
+    </div>
+
+    <!-- CTAs -->
+    <div class="flex flex-wrap gap-3 opacity-0 animate-slideUp" style="animation-delay:1.2s">
+      <a href="#contact" data-cursor-label="Connect" class="inline-flex items-center gap-2.5 px-7 py-3.5 min-h-[44px] bg-black text-parchment text-[.7rem] font-semibold tracking-[.14em] uppercase border border-black hover:bg-salmon hover:border-salmon hover:text-black transition-all duration-200 no-underline group">
+        Get In Touch
+        <svg class="w-3 h-3 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#experience" data-cursor-label="View" class="inline-flex items-center gap-2.5 px-7 py-3.5 min-h-[44px] bg-transparent text-black/55 text-[.7rem] font-semibold tracking-[.14em] uppercase border border-black/20 hover:border-black hover:text-black transition-all duration-200 no-underline">
+        View Journey
+      </a>
+    </div>
+  </div>
+
+  <!-- Right: Salmon panel with gradient overlay -->
+  <div class="hero-salmon-panel bg-salmon flex flex-col justify-between px-10 pt-36 pb-10 relative overflow-hidden min-h-[340px] lg:min-h-0">
+    <div class="absolute bottom-[-2rem] right-[-1rem] font-serif font-bold text-[18rem] leading-none text-black/[0.06] select-none pointer-events-none">G</div>
+
+    <div class="space-y-7 relative z-10">
+      <div>
+        <div class="text-[.58rem] font-semibold tracking-[.24em] uppercase text-black/40 mb-1.5">Current Status</div>
+        <div class="font-serif font-light text-[2rem] leading-tight text-black">Open to <span class="italic">HR Leadership</span></div>
+      </div>
+      <div class="h-px bg-black/12"></div>
+      <div>
+        <div class="text-[.58rem] font-semibold tracking-[.24em] uppercase text-black/40 mb-1.5">Specialization</div>
+        <div class="font-serif font-light text-[1.55rem] leading-tight text-black">Strategic<br>People Operations</div>
+      </div>
+      <div class="h-px bg-black/12"></div>
+      <div>
+        <div class="text-[.58rem] font-semibold tracking-[.24em] uppercase text-black/40 mb-1.5">Domain</div>
+        <div class="font-serif font-light text-[1.45rem] leading-tight text-black">Manufacturing<br>&amp; Industrial HR</div>
+      </div>
+    </div>
+
+    <div class="relative z-10 border-t border-black/12 pt-5 mt-6">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" style="box-shadow:0 0 0 3px rgba(16,185,129,0.2)"></span>
+        <span class="text-[.62rem] font-semibold tracking-[.14em] uppercase text-black/50">Available for opportunities</span>
+      </div>
+      <div class="text-[.76rem] font-light text-black/45 leading-relaxed">Electronic City, Bangalore. Open to roles across Bangalore and beyond.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE TICKER [ENHANCEMENT #6] ══ -->
+<div class="marquee-track bg-salmon border-y border-black/10 py-3 overflow-hidden">
+  <div class="marquee-inner flex animate-marquee whitespace-nowrap" style="width:max-content">
+    <span class="flex gap-8 pr-8 text-[.65rem] font-semibold tracking-[.18em] uppercase text-black/55 items-center">
+      <span class="marquee-item">17+ Years HR Excellence</span><span class="text-black/25">·</span>
+      <span class="marquee-item">End-to-End Recruitment</span><span class="text-black/25">·</span>
+      <span class="marquee-item">SAP HCM Specialist</span><span class="text-black/25">·</span>
+      <span class="marquee-item">Zero-Gap Statutory Compliance</span><span class="text-black/25">·</span>
+      <span class="marquee-item">Payroll Operations</span><span class="text-black/25">·</span>
+      <span class="marquee-item">Employee Relations</span><span class="text-black/25">·</span>
+      <span class="marquee-item">L&amp;D Program Design</span><span class="text-black/25">·</span>
+      <span class="marquee-item">MIS &amp; HR Analytics</span><span class="text-black/25">·</span>
+    </span>
+    <span class="flex gap-8 pr-8 text-[.65rem] font-semibold tracking-[.18em] uppercase text-black/55 items-center" aria-hidden="true">
+      <span class="marquee-item">17+ Years HR Excellence</span><span class="text-black/25">·</span>
+      <span class="marquee-item">End-to-End Recruitment</span><span class="text-black/25">·</span>
+      <span class="marquee-item">SAP HCM Specialist</span><span class="text-black/25">·</span>
+      <span class="marquee-item">Zero-Gap Statutory Compliance</span><span class="text-black/25">·</span>
+      <span class="marquee-item">Payroll Operations</span><span class="text-black/25">·</span>
+      <span class="marquee-item">Employee Relations</span><span class="text-black/25">·</span>
+      <span class="marquee-item">L&amp;D Program Design</span><span class="text-black/25">·</span>
+      <span class="marquee-item">MIS &amp; HR Analytics</span><span class="text-black/25">·</span>
+    </span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="bg-parchment px-8 md:px-14 py-28">
+  <div class="max-w-5xl mx-auto">
+    <div class="sec-label flex items-center gap-3 mb-2 reveal">
+      <span class="block w-5 h-px bg-salmon flex-shrink-0"></span>
+      <span class="text-[.6rem] font-semibold tracking-[.26em] uppercase text-black/38">About</span>
+    </div>
+    <h2 class="font-serif font-light text-black mb-12 reveal" style="font-size:clamp(2rem,4vw,3rem);line-height:1.1">
+      A career built on<br><em class="italic text-salmon">human connection</em>
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[3fr_2fr] gap-6">
+      <!-- Main card [ENHANCEMENT #10 — stronger language] -->
+      <div class="bg-white border border-black/10 p-10 card-lift reveal">
+        <p class="text-[1rem] leading-[1.85] text-black/55 font-light mb-5">With <strong class="text-black font-medium">17 years of deep, cross-sector HR expertise</strong> spanning manufacturing, industrial, and corporate environments, I translate complex human capital challenges into measurable, lasting organizational outcomes.</p>
+        <p class="text-[1rem] leading-[1.85] text-black/55 font-light mb-5">My work lives at the intersection of people strategy and operational precision — building systems and relationships that <strong class="text-black font-medium">make workplaces genuinely work</strong> for every human within them, from the shop floor to the boardroom.</p>
+        <blockquote class="mt-7 pl-5 border-l-2 border-black bg-black/[0.025] py-4 pr-4">
+          <p class="font-serif italic text-[1.05rem] text-black/60 leading-relaxed">"Effective communication at all organizational levels, building key stakeholder relationships with a demonstrated record of delivering value-added strategic programs."</p>
+        </blockquote>
+      </div>
+
+      <!-- Competency cards -->
+      <div class="flex flex-col gap-3">
+        <div class="bg-white border border-black/10 p-5 card-lift reveal group">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-7 h-7 flex items-center justify-center bg-[rgba(232,164,160,0.18)] border border-[rgba(232,164,160,0.38)] flex-shrink-0">
+              <svg class="w-3.5 h-3.5 fill-none stroke-[1.8]" style="stroke:#9a5555" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <span class="text-[.72rem] font-semibold tracking-[.08em] uppercase text-black">Recruitment &amp; Staffing</span>
+          </div>
+          <p class="text-[.77rem] text-black/45 leading-relaxed">Full-cycle recruitment, onboarding, retention strategy.</p>
+        </div>
+        <div class="bg-white border border-black/10 p-5 card-lift reveal group">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-7 h-7 flex items-center justify-center bg-[rgba(232,164,160,0.18)] border border-[rgba(232,164,160,0.38)] flex-shrink-0">
+              <svg class="w-3.5 h-3.5 fill-none stroke-[1.8]" style="stroke:#9a5555" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <span class="text-[.72rem] font-semibold tracking-[.08em] uppercase text-black">Compensation &amp; Benefits</span>
+          </div>
+          <p class="text-[.77rem] text-black/45 leading-relaxed">Payroll, PF/ESIC/Gratuity, MIS reporting, F&amp;F settlements.</p>
+        </div>
+        <div class="bg-white border border-black/10 p-5 card-lift reveal group">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-7 h-7 flex items-center justify-center bg-[rgba(232,164,160,0.18)] border border-[rgba(232,164,160,0.38)] flex-shrink-0">
+              <svg class="w-3.5 h-3.5 fill-none stroke-[1.8]" style="stroke:#9a5555" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <span class="text-[.72rem] font-semibold tracking-[.08em] uppercase text-black">SAP HCM</span>
+          </div>
+          <p class="text-[.77rem] text-black/45 leading-relaxed">Time management, attendance, leave &amp; payroll inputs.</p>
+        </div>
+        <div class="bg-white border border-black/10 p-5 card-lift reveal group">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-7 h-7 flex items-center justify-center bg-[rgba(232,164,160,0.18)] border border-[rgba(232,164,160,0.38)] flex-shrink-0">
+              <svg class="w-3.5 h-3.5 fill-none stroke-[1.8]" style="stroke:#9a5555" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <span class="text-[.72rem] font-semibold tracking-[.08em] uppercase text-black">Statutory Compliance</span>
+          </div>
+          <p class="text-[.77rem] text-black/45 leading-relaxed">Audit management, factory returns, HR policy formulation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-rule mx-8 md:mx-14"></div>
+
+<!-- ══ EXPERIENCE [ENHANCEMENT #4] ══ -->
+<section id="experience" class="bg-salmon px-8 md:px-14 py-28">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-3 mb-2 reveal">
+      <span class="block w-5 h-px bg-black/35 flex-shrink-0"></span>
+      <span class="text-[.6rem] font-semibold tracking-[.26em] uppercase text-black/38">Career Journey</span>
+    </div>
+    <h2 class="font-serif font-light text-black mb-14 reveal" style="font-size:clamp(2rem,4vw,3rem);line-height:1.1">
+      17 Years of<br><em class="italic text-black/55">Organizational Impact</em>
+    </h2>
+
+    <div class="tl-wrapper relative">
+      <div class="absolute left-0 top-3 bottom-3 w-px bg-black/15"></div>
+      <!-- Animated salmon progress line -->
+      <div class="tl-line-fill"></div>
+
+      <!-- Role 1 — CURRENT (highlighted) -->
+      <div class="tl-item tl-current grid gap-x-8 pb-14 relative reveal" style="grid-template-columns:2rem 1fr">
+        <div class="relative"><div class="tl-node absolute top-1 left-1/2 -translate-x-1/2 w-3 h-3 border-2 bg-salmon"></div></div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <div class="text-[.62rem] font-semibold tracking-[.18em] uppercase text-black/60">Mar 2022 — Aug 2024</div>
+            <span class="tl-role-badge">Most Recent</span>
+          </div>
+          <div class="font-serif text-[1.38rem] font-normal text-black mb-0.5">Manager — Human Resources</div>
+          <div class="text-[.78rem] text-black/50 mb-4">Advanced Structures India Pvt. Ltd. · Bangalore</div>
+          <div class="tl-card bg-parchment border border-black/10 p-6">
+            <ul class="space-y-2.5 list-none">
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Led end-to-end recruitment across all departments — cutting time-to-hire and improving retention</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Drove structured onboarding and performance appraisal programmes that elevated engagement</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Managed attendance &amp; leave systems ensuring zero payroll discrepancies across cycles</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Administered all PF claims, employee insurance &amp; Mediclaim reimbursements on schedule</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Formulated HR policies, structured committees, and streamlined Full &amp; Final Settlements</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Delivered actionable MIS reports that directly supported leadership decision-making</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role 2 -->
+      <div class="tl-item grid gap-x-8 pb-14 relative reveal" style="grid-template-columns:2rem 1fr">
+        <div class="relative"><div class="tl-node absolute top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 border border-black/30 bg-salmon"></div></div>
+        <div>
+          <div class="text-[.62rem] font-semibold tracking-[.18em] uppercase text-black/60 mb-1">Jan 2017 — Oct 2018</div>
+          <div class="font-serif text-[1.38rem] font-normal text-black mb-0.5">Analyst — Human Resources</div>
+          <div class="text-[.78rem] text-black/50 mb-4">WEG Industries (India) Pvt. Ltd. · Hosur</div>
+          <div class="tl-card bg-parchment border border-black/10 p-6">
+            <ul class="space-y-2.5 list-none">
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Drove HR analytics, data management, and continuous process improvement initiatives</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Managed complete employee lifecycle within a large-scale manufacturing organization</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role 3 -->
+      <div class="tl-item grid gap-x-8 pb-14 relative reveal" style="grid-template-columns:2rem 1fr">
+        <div class="relative"><div class="tl-node absolute top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 border border-black/30 bg-salmon"></div></div>
+        <div>
+          <div class="text-[.62rem] font-semibold tracking-[.18em] uppercase text-black/60 mb-1">Jan 2007 — Jun 2016</div>
+          <div class="font-serif text-[1.38rem] font-normal text-black mb-0.5">Personnel Officer — HR &amp; Admin</div>
+          <div class="text-[.78rem] text-black/50 mb-4">Aditya Auto Products &amp; Engg. (I) Pvt. Ltd. · Bangalore</div>
+          <div class="tl-card bg-parchment border border-black/10 p-6">
+            <ul class="space-y-2.5 list-none">
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Managed SAP HCM time management — time data, leave, LOP, on-duty details</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Owned end-to-end payroll processing for all employee grades with 100% accuracy</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Maintained statutory compliances — PF, ESIC, Bonus, Gratuity, factory returns</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Managed full employee exit process, exit interviews, and experience letters</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Designed and delivered in-house and external employee training programmes</li>
+              <li class="text-[.83rem] text-black/60 font-light leading-relaxed pl-5 relative before:absolute before:left-0 before:top-[.7em] before:w-3.5 before:h-px before:bg-black/40">Led statutory, internal, external, and customer audit preparation and participation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Earlier roles -->
+      <div class="tl-item grid gap-x-8 relative reveal" style="grid-template-columns:2rem 1fr">
+        <div class="relative"><div class="tl-node absolute top-1 left-1/2 -translate-x-1/2 w-2 h-2 border border-black/25 bg-salmon"></div></div>
+        <div>
+          <div class="text-[.62rem] font-semibold tracking-[.18em] uppercase text-black/45 mb-4">2002 — 2006 · Earlier Roles</div>
+          <div class="flex flex-col gap-2.5">
+            <div class="tl-card bg-parchment border border-black/10 flex items-start gap-4 p-4">
+              <div class="w-1.5 h-1.5 bg-black/25 flex-shrink-0 mt-1.5"></div>
+              <div>
+                <div class="text-[.86rem] font-medium text-black">Personnel Officer</div>
+                <div class="text-[.74rem] text-black/45 mt-0.5">OEN INDIA Pvt. Ltd., Bangalore · Jun–Dec 2006</div>
+              </div>
+            </div>
+            <div class="tl-card bg-parchment border border-black/10 flex items-start gap-4 p-4">
+              <div class="w-1.5 h-1.5 bg-black/25 flex-shrink-0 mt-1.5"></div>
+              <div>
+                <div class="text-[.86rem] font-medium text-black">Welfare Officer</div>
+                <div class="text-[.74rem] text-black/45 mt-0.5">Bangalore Babywear Co. (P) Ltd. · Mar 2004 – May 2006</div>
+              </div>
+            </div>
+            <div class="tl-card bg-parchment border border-black/10 flex items-start gap-4 p-4">
+              <div class="w-1.5 h-1.5 bg-black/25 flex-shrink-0 mt-1.5"></div>
+              <div>
+                <div class="text-[.86rem] font-medium text-black">Welfare Officer</div>
+                <div class="text-[.74rem] text-black/45 mt-0.5">Leela Scotish Lace Pvt. Ltd., Bangalore · Aug 2002 – Dec 2003</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SKILLS [ENHANCEMENT #5] ══ -->
+<section id="skills" class="bg-parchment px-8 md:px-14 py-28">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-3 mb-2 reveal">
+      <span class="block w-5 h-px bg-salmon flex-shrink-0"></span>
+      <span class="text-[.6rem] font-semibold tracking-[.26em] uppercase text-black/38">Core Competencies</span>
+    </div>
+    <h2 class="font-serif font-light text-black mb-14 reveal" style="font-size:clamp(2rem,4vw,3rem);line-height:1.1">
+      Skills &amp;<br><em class="italic text-salmon">Expertise</em>
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+      <!-- Skill bars with tooltip + animated pct -->
+      <div class="flex flex-col gap-7 reveal">
+        <div class="sb relative" style="--lv:95%">
+          <div class="sb-tooltip">Expert · 17+ years</div>
+          <div class="flex justify-between mb-2.5">
+            <span class="text-[.7rem] font-semibold tracking-[.1em] uppercase text-black">Recruitment &amp; Staffing</span>
+            <span class="sb-pct" data-target="95">95%</span>
+          </div>
+          <div class="h-px bg-black/12 overflow-hidden"><div class="sb-fill h-full bg-black"></div></div>
+        </div>
+        <div class="sb relative" style="--lv:93%">
+          <div class="sb-tooltip">Expert · 15+ years</div>
+          <div class="flex justify-between mb-2.5">
+            <span class="text-[.7rem] font-semibold tracking-[.1em] uppercase text-black">Payroll Processing</span>
+            <span class="sb-pct" data-target="93">93%</span>
+          </div>
+          <div class="h-px bg-black/12 overflow-hidden"><div class="sb-fill h-full bg-black"></div></div>
+        </div>
+        <div class="sb relative" style="--lv:92%">
+          <div class="sb-tooltip">Expert · 17+ years</div>
+          <div class="flex justify-between mb-2.5">
+            <span class="text-[.7rem] font-semibold tracking-[.1em] uppercase text-black">Employee Relations</span>
+            <span class="sb-pct" data-target="92">92%</span>
+          </div>
+          <div class="h-px bg-black/12 overflow-hidden"><div class="sb-fill h-full bg-black"></div></div>
+        </div>
+        <div class="sb relative" style="--lv:90%">
+          <div class="sb-tooltip">Advanced · 15+ years</div>
+          <div class="flex justify-between mb-2.5">
+            <span class="text-[.7rem] font-semibold tracking-[.1em] uppercase text-black">Statutory Compliance</span>
+            <span class="sb-pct" data-target="90">90%</span>
+          </div>
+          <div class="h-px bg-black/12 overflow-hidden"><div class="sb-fill h-full bg-black"></div></div>
+        </div>
+        <div class="sb relative" style="--lv:88%">
+          <div class="sb-tooltip">Advanced · 10+ years</div>
+          <div class="flex justify-between mb-2.5">
+            <span class="text-[.7rem] font-semibold tracking-[.1em] uppercase text-black">SAP HCM</span>
+            <span class="sb-pct" data-target="88">88%</span>
+          </div>
+          <div class="h-px bg-black/12 overflow-hidden"><div class="sb-fill h-full bg-black"></div></div>
+        </div>
+        <div class="sb relative" style="--lv:85%">
+          <div class="sb-tooltip">Advanced · 12+ years</div>
+          <div class="flex justify-between mb-2.5">
+            <span class="text-[.7rem] font-semibold tracking-[.1em] uppercase text-black">Training &amp; Development</span>
+            <span class="sb-pct" data-target="85">85%</span>
+          </div>
+          <div class="h-px bg-black/12 overflow-hidden"><div class="sb-fill h-full bg-black"></div></div>
+        </div>
+      </div>
+
+      <!-- Tag groups -->
+      <div class="flex flex-col gap-6 reveal">
+        <div>
+          <div class="text-[.58rem] font-semibold tracking-[.22em] uppercase text-black/38 mb-3">HR Operations</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tag px-3.5 py-1.5 text-[.7rem] font-medium border border-black text-black hover:bg-black hover:text-parchment transition-all duration-200 cursor-default">Full-cycle Recruitment</span>
+            <span class="tag px-3.5 py-1.5 text-[.7rem] font-medium border border-black text-black hover:bg-black hover:text-parchment transition-all duration-200 cursor-default">Onboarding</span>
+            <span class="tag px-3.5 py-1.5 text-[.7rem] font-medium border border-black text-black hover:bg-black hover:text-parchment transition-all duration-200 cursor-default">Performance Appraisal</span>
+            <span class="tag px-3.5 py-1.5 text-[.7rem] font-medium border border-black text-black hover:bg-black hover:text-parchment transition-all duration-200 cursor-default">Exit Management</span>
+          </div>
+        </div>
+        <div>
+          <div class="text-[.58rem] font-semibold tracking-[.22em] uppercase text-black/38 mb-3">Compliance &amp; Payroll</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-[rgba(232,164,160,0.22)] border border-[rgba(232,164,160,0.5)] text-[#7a4040] hover:bg-[rgba(232,164,160,0.4)] transition-colors duration-200 cursor-default">PF / ESIC</span>
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-[rgba(232,164,160,0.22)] border border-[rgba(232,164,160,0.5)] text-[#7a4040] hover:bg-[rgba(232,164,160,0.4)] transition-colors duration-200 cursor-default">Gratuity</span>
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-[rgba(232,164,160,0.22)] border border-[rgba(232,164,160,0.5)] text-[#7a4040] hover:bg-[rgba(232,164,160,0.4)] transition-colors duration-200 cursor-default">Bonus</span>
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-[rgba(232,164,160,0.22)] border border-[rgba(232,164,160,0.5)] text-[#7a4040] hover:bg-[rgba(232,164,160,0.4)] transition-colors duration-200 cursor-default">Labour Returns</span>
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-[rgba(232,164,160,0.22)] border border-[rgba(232,164,160,0.5)] text-[#7a4040] hover:bg-[rgba(232,164,160,0.4)] transition-colors duration-200 cursor-default">Statutory Audits</span>
+          </div>
+        </div>
+        <div>
+          <div class="text-[.58rem] font-semibold tracking-[.22em] uppercase text-black/38 mb-3">Technology</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-transparent border border-black/20 text-black/55 hover:border-black/50 hover:text-black transition-all duration-200 cursor-default">SAP HCM</span>
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-transparent border border-black/20 text-black/55 hover:border-black/50 hover:text-black transition-all duration-200 cursor-default">HRIS</span>
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-transparent border border-black/20 text-black/55 hover:border-black/50 hover:text-black transition-all duration-200 cursor-default">MIS Reporting</span>
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-transparent border border-black/20 text-black/55 hover:border-black/50 hover:text-black transition-all duration-200 cursor-default">Attendance Systems</span>
+          </div>
+        </div>
+        <div>
+          <div class="text-[.58rem] font-semibold tracking-[.22em] uppercase text-black/38 mb-3">Strategic HR</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-transparent border border-black/15 text-black/45 hover:border-black/35 hover:text-black/70 transition-all duration-200 cursor-default">HR Policy Design</span>
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-transparent border border-black/15 text-black/45 hover:border-black/35 hover:text-black/70 transition-all duration-200 cursor-default">Org Assessment</span>
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-transparent border border-black/15 text-black/45 hover:border-black/35 hover:text-black/70 transition-all duration-200 cursor-default">Stakeholder Mgmt</span>
+            <span class="px-3.5 py-1.5 text-[.7rem] font-medium bg-transparent border border-black/15 text-black/45 hover:border-black/35 hover:text-black/70 transition-all duration-200 cursor-default">Training Programs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-rule mx-8 md:mx-14"></div>
+
+<!-- ══ WOW FEATURE — HR Impact Metrics [ENHANCEMENT #12] ══ -->
+<section class="impact-section bg-parchment px-8 md:px-14 py-20">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-3 mb-2 reveal">
+      <span class="block w-5 h-px bg-salmon flex-shrink-0"></span>
+      <span class="text-[.6rem] font-semibold tracking-[.26em] uppercase text-black/38">Career Impact</span>
+    </div>
+    <h2 class="font-serif font-light text-black mb-10 reveal" style="font-size:clamp(1.7rem,3.5vw,2.5rem);line-height:1.1">
+      17 Years,<br><em class="italic text-salmon">measured in outcomes</em>
+    </h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="impact-card bg-white border border-black/10 p-7 reveal">
+        <div class="impact-num"><span class="impact-count" data-target="6">6</span></div>
+        <div class="text-[.6rem] font-semibold tracking-[.18em] uppercase text-black/38 mt-2">Organizations Served</div>
+        <div class="impact-bar"><div class="impact-bar-fill" style="--w:100%"></div></div>
+      </div>
+      <div class="impact-card bg-white border border-black/10 p-7 reveal">
+        <div class="impact-num"><span class="impact-count" data-target="500">500</span>+</div>
+        <div class="text-[.6rem] font-semibold tracking-[.18em] uppercase text-black/38 mt-2">Employees Managed</div>
+        <div class="impact-bar"><div class="impact-bar-fill" style="--w:85%"></div></div>
+      </div>
+      <div class="impact-card bg-white border border-black/10 p-7 reveal">
+        <div class="impact-num"><span class="impact-count" data-target="17">17</span>+</div>
+        <div class="text-[.6rem] font-semibold tracking-[.18em] uppercase text-black/38 mt-2">Years of Practice</div>
+        <div class="impact-bar"><div class="impact-bar-fill" style="--w:95%"></div></div>
+      </div>
+      <div class="impact-card bg-white border border-black/10 p-7 reveal">
+        <div class="impact-num"><span class="impact-count" data-target="100">100</span>%</div>
+        <div class="text-[.6rem] font-semibold tracking-[.18em] uppercase text-black/38 mt-2">Audit Compliance Rate</div>
+        <div class="impact-bar"><div class="impact-bar-fill" style="--w:100%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EDUCATION ══ -->
+<section id="education" class="bg-salmon px-8 md:px-14 py-28">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-3 mb-2 reveal">
+      <span class="block w-5 h-px bg-black/35 flex-shrink-0"></span>
+      <span class="text-[.6rem] font-semibold tracking-[.26em] uppercase text-black/38">Academic Background</span>
+    </div>
+    <h2 class="font-serif font-light text-black mb-12 reveal" style="font-size:clamp(2rem,4vw,3rem);line-height:1.1">
+      Education &amp;<br><em class="italic text-black/50">Credentials</em>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div class="bg-parchment border border-black/10 p-9 card-lift reveal">
+        <div class="inline-block px-3 py-1 text-[.58rem] font-semibold tracking-[.18em] uppercase text-[#7a4040] bg-[rgba(232,164,160,0.22)] border border-[rgba(232,164,160,0.45)] mb-4">Post Graduate · 2002</div>
+        <div class="font-serif text-[1.28rem] font-normal text-black mb-0.5">Master of Social Work</div>
+        <div class="text-[.8rem] font-medium mb-0.5" style="color:#9a5555">Human Resources &amp; PMIR</div>
+        <div class="text-[.76rem] text-black/40">Mangalore University</div>
+      </div>
+      <div class="bg-parchment border border-black/10 p-9 card-lift reveal">
+        <div class="inline-block px-3 py-1 text-[.58rem] font-semibold tracking-[.18em] uppercase text-[#7a4040] bg-[rgba(232,164,160,0.22)] border border-[rgba(232,164,160,0.45)] mb-4">Under Graduate · 1999</div>
+        <div class="font-serif text-[1.28rem] font-normal text-black mb-0.5">Bachelor of Business Management</div>
+        <div class="text-[.8rem] font-medium mb-0.5" style="color:#9a5555">B.B.M.</div>
+        <div class="text-[.76rem] text-black/40">Mangalore University</div>
+      </div>
+    </div>
+
+    <div class="bg-parchment border border-black/10 p-9 card-lift reveal">
+      <div class="inline-block px-3 py-1 text-[.58rem] font-semibold tracking-[.18em] uppercase text-black/40 bg-transparent border border-black/15 mb-4">Research &amp; Activities</div>
+      <div class="font-serif text-[1.06rem] font-normal text-black mb-1.5">Term Paper: Transactional Analysis for Managerial Effectiveness</div>
+      <div class="text-[.78rem] text-black/40">Attended meetings conducted by NIPM, Mangalore Chapter</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT [ENHANCEMENT #11 — WhatsApp, LinkedIn, Resume] ══ -->
+<section id="contact" class="bg-parchment px-8 md:px-14 py-28">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center gap-3 mb-2 reveal">
+      <span class="block w-5 h-px bg-salmon flex-shrink-0"></span>
+      <span class="text-[.6rem] font-semibold tracking-[.26em] uppercase text-black/38">Contact</span>
+    </div>
+    <h2 class="font-serif font-light text-black mb-12 reveal" style="font-size:clamp(2rem,4vw,3rem);line-height:1.1">
+      Let's work<br><em class="italic text-salmon">together</em>
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-10">
+      <div>
+        <p class="text-[.9rem] text-black/50 font-light leading-[1.8] mb-8 reveal">Open to strategic HR leadership roles across Bangalore and beyond. Let's explore how 17 years of hands-on expertise can drive meaningful impact at your organization.</p>
+
+        <a href="mailto:priyadarshinigp@email.com" class="reveal inline-flex items-center gap-3 font-serif italic text-[1.05rem] text-black border-b border-black/35 pb-0.5 no-underline hover:text-salmon hover:border-salmon transition-all duration-200 group">
+          Send an Email
+          <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+
+        <!-- Quick-reach CTA row [ENHANCEMENT #11] -->
+        <div class="flex flex-wrap gap-3 mt-8 reveal">
+          <a href="https://wa.me/919880914238" target="_blank" rel="noopener" data-cursor-label="Chat"
+             class="contact-cta-btn border-[#25D366] text-white hover:opacity-90"
+             style="background:#25D366">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.12 1.533 5.845L.057 23.17a.5.5 0 0 0 .608.625l5.532-1.449A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-4.913-1.317l-.352-.21-3.644.955.972-3.542-.23-.364A9.817 9.817 0 0 1 2.182 12C2.182 6.558 6.558 2.182 12 2.182S21.818 6.558 21.818 12 17.442 21.818 12 21.818z"/></svg>
+            WhatsApp
+          </a>
+          <a href="https://linkedin.com/in/priyadarshinigp" target="_blank" rel="noopener" data-cursor-label="LinkedIn"
+             class="contact-cta-btn border-[#0A66C2] text-white hover:opacity-90"
+             style="background:#0A66C2">
+            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="white" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="#" download data-cursor-label="Download"
+             class="contact-cta-btn bg-transparent border-black/30 text-black/70 hover:border-black hover:text-black">
+            <svg class="w-3.5 h-3.5 flex-shrink-0 fill-none stroke-current stroke-[1.8]" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Resume
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <a href="tel:9880914238" class="flex items-center gap-4 p-5 bg-white border border-black/10 no-underline hover:bg-salmon hover:border-salmon/30 transition-all duration-200 group card-lift reveal">
+          <div class="w-9 h-9 flex items-center justify-center bg-[rgba(232,164,160,0.18)] border border-[rgba(232,164,160,0.38)] flex-shrink-0 group-hover:bg-parchment group-hover:border-parchment/50 transition-all duration-200">
+            <svg class="w-3.5 h-3.5 fill-none stroke-[1.8]" style="stroke:#9a5555" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.59a16 16 0 0 0 6.05 6.05l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="text-[.58rem] font-semibold tracking-[.16em] uppercase text-black/38 group-hover:text-black/55 transition-colors mb-0.5">Phone</div>
+            <div class="text-[.88rem] font-medium text-black">+91 98809 14238</div>
+          </div>
+        </a>
+        <a href="mailto:priyadarshinigp@email.com" class="flex items-center gap-4 p-5 bg-white border border-black/10 no-underline hover:bg-salmon hover:border-salmon/30 transition-all duration-200 group card-lift reveal">
+          <div class="w-9 h-9 flex items-center justify-center bg-[rgba(232,164,160,0.18)] border border-[rgba(232,164,160,0.38)] flex-shrink-0 group-hover:bg-parchment group-hover:border-parchment/50 transition-all duration-200">
+            <svg class="w-3.5 h-3.5 fill-none stroke-[1.8]" style="stroke:#9a5555" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="text-[.58rem] font-semibold tracking-[.16em] uppercase text-black/38 group-hover:text-black/55 transition-colors mb-0.5">Email</div>
+            <div class="text-[.88rem] font-medium text-black">priyadarshinigp@email.com</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-4 p-5 bg-white border border-black/10 reveal">
+          <div class="w-9 h-9 flex items-center justify-center bg-[rgba(232,164,160,0.18)] border border-[rgba(232,164,160,0.38)] flex-shrink-0">
+            <svg class="w-3.5 h-3.5 fill-none stroke-[1.8]" style="stroke:#9a5555" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="text-[.58rem] font-semibold tracking-[.16em] uppercase text-black/38 mb-0.5">Location</div>
+            <div class="text-[.88rem] font-medium text-black">Electronic City, Bangalore — 560100</div>
+          </div>
+        </div>
+        <div class="bg-white border border-black/10 p-5 mt-1 reveal">
+          <div class="text-[.58rem] font-semibold tracking-[.2em] uppercase text-black/38 mb-3">Languages</div>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1.5 text-[.73rem] font-medium border border-black text-black">English</span>
+            <span class="px-3 py-1.5 text-[.73rem] font-medium border border-black text-black">Hindi</span>
+            <span class="px-3 py-1.5 text-[.73rem] font-medium border border-black text-black">Kannada</span>
+          </div>
+          <div class="text-[.58rem] font-semibold tracking-[.2em] uppercase text-black/38 mb-3">Interests</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 text-[.73rem] font-medium bg-[rgba(232,164,160,0.22)] border border-[rgba(232,164,160,0.45)] text-[#7a4040]">Music</span>
+            <span class="px-3 py-1.5 text-[.73rem] font-medium bg-[rgba(232,164,160,0.22)] border border-[rgba(232,164,160,0.45)] text-[#7a4040]">Yoga</span>
+            <span class="px-3 py-1.5 text-[.73rem] font-medium bg-[rgba(232,164,160,0.22)] border border-[rgba(232,164,160,0.45)] text-[#7a4040]">Art &amp; Craft</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="bg-onyx px-8 md:px-14 py-7 flex flex-wrap items-center justify-between gap-4">
+  <span class="text-[.68rem] text-white/30">© 2025 Priyadarshini G P — Manager HR, Bangalore</span>
+  <span class="text-[.68rem] text-white/30">Crafted with care · <a href="#hero" class="text-salmon hover:opacity-70 no-underline transition-opacity">Back to top ↑</a></span>
+</footer>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script>
+/* ── [ENHANCEMENT #2] DARK MODE — localStorage persist ── */
+(function(){
+  const s = localStorage.getItem('theme');
+  if(s === 'dark' || (!s && window.matchMedia('(prefers-color-scheme:dark)').matches)){
+    document.documentElement.classList.add('dark');
+  }
+})();
+document.getElementById('dm-toggle').addEventListener('click', () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('theme', dark ? 'dark' : 'light');
+});
+
+/* ── LOADER ── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 1150);
+  setTimeout(startHeroCountUps, 1500);
+});
+
+/* ── [ENHANCEMENT #3] CURSOR — smooth trail + labels + magnetic ── */
+const cur   = document.getElementById('cursor');
+const ring  = document.getElementById('cursor-ring');
+const lbl   = document.getElementById('cursor-label');
+let mx=-200, my=-200, rx=-200, ry=-200, lx=-200, ly=-200;
+
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; }, { passive:true });
+
+(function raf(){
+  cur.style.left  = mx + 'px'; cur.style.top  = my + 'px';
+  rx += (mx - rx) * 0.12;      ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  lx += (mx - lx) * 0.15;      ly += (my - ly) * 0.15;
+  lbl.style.left  = lx + 'px'; lbl.style.top  = (ly - 30) + 'px';
+  requestAnimationFrame(raf);
+})();
+
+const navEl = document.getElementById('main-nav');
+document.addEventListener('mousemove', e => {
+  document.body.classList.toggle('on-dark', e.clientY <= navEl.getBoundingClientRect().bottom);
+}, { passive:true });
+
+document.querySelectorAll('a[href], button, .tag, .ci').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    const txt = el.getAttribute('data-cursor-label');
+    if(txt){
+      lbl.textContent = txt;
+      document.body.classList.add('cur-label');
+      document.body.classList.remove('cur-hover');
+    } else {
+      document.body.classList.add('cur-hover');
+    }
+  });
+  el.addEventListener('mouseleave', () => {
+    document.body.classList.remove('cur-hover','cur-label');
+    lbl.textContent = '';
+  });
+});
+
+/* Magnetic pull for primary CTAs */
+document.querySelectorAll('a.inline-flex, a.contact-cta-btn').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const dx = (e.clientX - r.left - r.width/2) * 0.10;
+    const dy = (e.clientY - r.top  - r.height/2) * 0.10;
+    el.style.transform = `translate(${dx}px,${dy}px)`;
+  });
+  el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+});
+
+/* ── TYPING ── */
+const phrases = ['Transforming Workplaces.','Empowering People.','Building Organizations.','Driving HR Excellence.'];
+let pi=0, ci=0, del=false;
+const typedEl = document.getElementById('typed');
+function type(){
+  const p = phrases[pi];
+  if(del){ typedEl.textContent = p.substring(0,ci--); if(ci<0){del=false;pi=(pi+1)%phrases.length;setTimeout(type,460);return;} }
+  else   { typedEl.textContent = p.substring(0,++ci); if(ci===p.length){setTimeout(()=>{del=true;type();},2600);return;} }
+  setTimeout(type, del ? 38 : 65);
+}
+type();
+
+/* ── NAV compact ── */
+window.addEventListener('scroll', () => {
+  const i = navEl.querySelector('#nav-inner');
+  i.classList.toggle('py-3', window.scrollY > 60);
+  i.classList.toggle('py-5', window.scrollY <= 60);
+}, { passive:true });
+
+/* ── [ENHANCEMENT #1] HERO WATERMARK PARALLAX ── */
+const wm = document.getElementById('hero-watermark');
+if(wm) window.addEventListener('scroll', () => {
+  if(window.scrollY < window.innerHeight)
+    wm.style.transform = `translateY(${window.scrollY * 0.22}px)`;
+}, { passive:true });
+
+/* ── COUNT-UP UTILITY ── */
+function countUp(el, target, duration, suffix){
+  suffix = suffix || '';
+  let start = 0, step = target / (duration / 16);
+  (function tick(){
+    start = Math.min(start + step, target);
+    el.textContent = Math.floor(start) + suffix;
+    if(start < target) requestAnimationFrame(tick);
+  })();
+}
+
+/* ── [ENHANCEMENT #1] HERO STAT COUNT-UP ── */
+function startHeroCountUps(){
+  document.querySelectorAll('.hero-count').forEach(el => {
+    const t = parseInt(el.dataset.target);
+    const s = el.dataset.suffix || '';
+    countUp(el, t, 1600, s);
+  });
+}
+
+/* ── INTERSECTION OBSERVERS ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold:0.1 });
+document.querySelectorAll('.reveal,.reveal-l').forEach((el,i) => {
+  el.style.transitionDelay = (i%5)*0.07+'s';
+  obs.observe(el);
+});
+
+/* Skill bars + animated % [ENHANCEMENT #5] */
+const sbObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      const pctEl = e.target.querySelector('.sb-pct');
+      if(pctEl) countUp(pctEl, parseInt(pctEl.dataset.target), 1400, '%');
+      sbObs.unobserve(e.target);
+    }
+  });
+}, { threshold:0.3 });
+document.querySelectorAll('.sb').forEach(el => sbObs.observe(el));
+
+/* Timeline fill [ENHANCEMENT #4] */
+const tlObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); tlObs.unobserve(e.target); } });
+}, { threshold:0.05 });
+document.querySelectorAll('.tl-wrapper,.tl-item').forEach(el => tlObs.observe(el));
+
+/* Impact metrics [ENHANCEMENT #12] */
+const impObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.impact-count').forEach(el => {
+        countUp(el, parseInt(el.dataset.target), 1600);
+      });
+      impObs.unobserve(e.target);
+    }
+  });
+}, { threshold:0.2 });
+document.querySelectorAll('.impact-section').forEach(el => impObs.observe(el));
+
+/* ── [ENHANCEMENT #7] 3D TILT on cards ── */
+document.querySelectorAll('.card-lift').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    if(window.innerWidth < 768) return;
+    const r = el.getBoundingClientRect();
+    const rx2 = ((e.clientY - r.top  - r.height/2) / (r.height/2)) * -2.5;
+    const ry2 = ((e.clientX - r.left - r.width /2) / (r.width /2)) *  2.5;
+    el.style.transform = `perspective(700px) rotateX(${rx2}deg) rotateY(${ry2}deg) translateY(-4px)`;
+  });
+  el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+});
+</script>
+</body>
+</html>
